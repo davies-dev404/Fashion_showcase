@@ -83,10 +83,6 @@
   }
 }
 
-@keyframes hauly-breathe {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-7px); }
-}
 @keyframes hauly-shadow {
   0%, 100% { transform: translateX(-50%) scaleX(1); opacity: .25; }
   50% { transform: translateX(-50%) scaleX(.83); opacity: .16; }
@@ -107,7 +103,7 @@
 .hauly-product-stage { position: relative; display: flex; min-height: min(67vh, 640px); align-items: center; justify-content: center; }
 .hauly-product-frame { position: relative; width: min(42vw, 540px); height: min(67vh, 570px); }
 .hauly-product-shadow { position: absolute; bottom: 8%; left: 50%; width: 58%; height: 2rem; transform: translateX(-50%); border-radius: 50%; background: rgb(109 86 80 / 40%); filter: blur(1.5rem); animation: hauly-shadow 4.5s ease-in-out infinite; }
-.hauly-product-art { position: absolute; inset: 0; z-index: 2; animation: hauly-breathe 4.6s ease-in-out infinite; }
+.hauly-product-art { position: absolute; inset: 0; z-index: 2; }
 .hauly-info { animation: hauly-reveal .55s .08s both ease-out; }
 .hauly-logo { letter-spacing: -.08em; }
 .hauly-nav-pill { background: rgb(245 240 232 / 25%); backdrop-filter: blur(10px); }

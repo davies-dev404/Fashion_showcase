@@ -81,7 +81,7 @@ export default function Home() {
           <div className="hauly-product-frame">
             <div className="hauly-product-shadow" />
             <AnimatePresence initial={false} custom={direction} mode="wait">
-              <motion.div key={product.id} custom={direction} initial={{ opacity: 0, scale: .88, y: 35, x: direction * 20 }} animate={{ opacity: 1, scale: 1, x: 0 }} exit={{ opacity: 0, scale: .9, y: -25, x: direction * -20 }} transition={{ opacity: { duration: .5 }, scale: { duration: .65, ease: [.22, 1, .36, 1] }, x: { duration: .65 } }} className="hauly-product-art"><TeeVisual product={product} /></motion.div>
+              <motion.div key={product.id} custom={direction} initial={{ opacity: 0, scale: .88, y: 35, x: direction * 20 }} animate={{ opacity: 1, scale: 1, y: [0, -8, 0, 8, 0], x: 0 }} exit={{ opacity: 0, scale: .9, y: -25, x: direction * -20 }} transition={{ opacity: { duration: .5 }, scale: { duration: .65, ease: [.22, 1, .36, 1] }, y: { duration: 4.6, repeat: Infinity, ease: 'easeInOut' }, x: { duration: .65 } }} className="hauly-product-art"><TeeVisual product={product} /></motion.div>
             </AnimatePresence>
           </div>
         </div>
