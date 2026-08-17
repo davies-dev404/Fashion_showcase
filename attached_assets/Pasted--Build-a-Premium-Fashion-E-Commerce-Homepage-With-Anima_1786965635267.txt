@@ -1,0 +1,846 @@
+# Build a Premium Fashion E-Commerce Homepage With Animated T-Shirt Showcase
+
+Act as a **senior frontend engineer, motion designer, and UI/UX designer**.
+
+Build a premium fashion e-commerce homepage inspired by the uploaded reference video.
+
+The most important part of this task is the **animated T-shirt product showcase in the center of the homepage**.
+
+Do not create a generic product carousel.
+
+The T-shirt should feel like it is **floating in a premium fashion advertisement**, with smooth product transitions, subtle movement, dynamic backgrounds, and synchronized UI.
+
+---
+
+# 1. Technology
+
+Use:
+
+* React
+* Vite
+* Tailwind CSS
+* Framer Motion
+* Lucide React
+* React Router
+* JavaScript/JSX
+
+Use clean reusable components.
+
+Do not put the entire website into one component.
+
+---
+
+# 2. Homepage Structure
+
+Create a full-screen premium fashion homepage.
+
+Desktop layout:
+
+```text
+┌─────────────────────────────────────────────────────────────┐
+│  HAULY       Home   T-Shirts   Hoodies   Sweatshirts   Cart │
+│                                                             │
+│                                                             │
+│  WEAR                 FLOATING                             │
+│  CONFIDENCE.          T-SHIRT                PRODUCT INFO  │
+│  Define Your Style.                         ─────────────  │
+│                                             T-Shirt Name   │
+│  Description                               KES 3,200       │
+│  [Get the look →]                          Sizes           │
+│                                             ○ ○ ○ ○         │
+│                                                             │
+│  Social icons                 Dress Better.                │
+│                              Feel Better.                   │
+│                                                             │
+└─────────────────────────────────────────────────────────────┘
+```
+
+The central T-shirt is the visual focus.
+
+---
+
+# 3. THE T-SHIRT ANIMATION — MOST IMPORTANT
+
+The T-shirt must NOT simply change instantly.
+
+Create a sophisticated **floating product transition**.
+
+Think of the effect as a fashion advertisement rather than a normal e-commerce slider.
+
+## Initial appearance
+
+When the homepage loads:
+
+The T-shirt should:
+
+1. Start slightly below its final position.
+2. Start slightly smaller.
+3. Fade in.
+4. Move upward into position.
+5. Scale smoothly to 100%.
+6. Settle naturally.
+
+Animation:
+
+```text
+opacity: 0 → 1
+scale: 0.88 → 1
+y: 35px → 0
+```
+
+Duration:
+
+```text
+0.6–0.8 seconds
+```
+
+Use an elegant `easeInOut` curve.
+
+---
+
+# 4. CONTINUOUS FLOATING ANIMATION
+
+Once the T-shirt is visible, it should very subtly float.
+
+Do NOT make it bounce aggressively.
+
+Use:
+
+```text
+y: 0
+↓
+-8px
+↓
+0
+↓
+8px
+↓
+0
+```
+
+Duration:
+
+```text
+4–5 seconds
+```
+
+Repeat infinitely.
+
+Use an ease-in-out curve.
+
+The animation should be so subtle that users feel the product is naturally suspended in the air.
+
+It should look like:
+
+**floating → breathing → floating**
+
+rather than:
+
+**jumping → bouncing → jumping**
+
+---
+
+# 5. T-SHIRT SHADOW
+
+Add a soft shadow underneath the T-shirt.
+
+The shadow should also respond subtly to the floating motion.
+
+When the T-shirt moves upward:
+
+```text
+shadow opacity decreases slightly
+shadow becomes slightly smaller
+```
+
+When the T-shirt moves downward:
+
+```text
+shadow opacity increases slightly
+shadow becomes slightly wider
+```
+
+This creates the illusion that the T-shirt is actually floating.
+
+Use a blurred elliptical shadow.
+
+Do not use a harsh black shadow.
+
+---
+
+# 6. PRODUCT CHANGE ANIMATION
+
+When the user clicks the next product arrow, DO NOT immediately replace the image.
+
+Create a cinematic transition.
+
+### Current T-shirt exits
+
+The current T-shirt should:
+
+```text
+opacity: 1 → 0
+scale: 1 → 0.90
+y: 0 → -25px
+```
+
+At the same time, slightly reduce its visual presence.
+
+Duration:
+
+```text
+0.35–0.5 seconds
+```
+
+---
+
+# 7. NEW T-SHIRT ENTERS
+
+The new T-shirt should enter after the old one begins leaving.
+
+New product:
+
+```text
+opacity: 0 → 1
+scale: 0.88 → 1
+y: 35px → 0
+```
+
+Duration:
+
+```text
+0.5–0.7 seconds
+```
+
+The new T-shirt should then enter its continuous floating loop.
+
+Use:
+
+```text
+AnimatePresence
+```
+
+with:
+
+```text
+mode="wait"
+```
+
+or another implementation that prevents two products from visually colliding.
+
+---
+
+# 8. NEXT / PREVIOUS DIRECTION
+
+The animation should understand direction.
+
+When clicking:
+
+**NEXT →**
+
+the current T-shirt should move slightly toward the left/up as it disappears.
+
+The new T-shirt should enter from the right/bottom.
+
+When clicking:
+
+**← PREVIOUS**
+
+reverse the movement.
+
+Therefore:
+
+### Next
+
+```text
+CURRENT
+center
+   ↖
+fade + scale down
+
+NEW
+        ↘
+      center
+```
+
+### Previous
+
+```text
+CURRENT
+center
+   ↗
+fade + scale down
+
+NEW
+        ↙
+      center
+```
+
+Keep the movement subtle.
+
+Do not make the T-shirt fly completely across the screen.
+
+---
+
+# 9. DYNAMIC BACKGROUND
+
+The homepage background must change according to the selected T-shirt.
+
+Each product should contain:
+
+```js
+background
+accent
+image
+name
+price
+```
+
+Example:
+
+```js
+{
+  id: 1,
+  name: "Essential Pink Tee",
+  color: "Pink",
+  background: "#F1A7B7"
+}
+```
+
+When switching products:
+
+The entire hero background should smoothly transition.
+
+Example:
+
+```text
+Pink T-shirt
+↓
+pink background
+
+Black T-shirt
+↓
+dark neutral background
+
+Cream T-shirt
+↓
+warm cream background
+
+White T-shirt
+↓
+soft white background
+```
+
+Do NOT abruptly change the background.
+
+Use:
+
+```text
+background-color transition
+```
+
+or an animated gradient layer.
+
+Duration:
+
+```text
+0.7–1 second
+```
+
+---
+
+# 10. PRODUCT IMAGE
+
+Use high-quality T-shirt product photography if available.
+
+The product should preferably have:
+
+* Transparent background
+* Front-facing T-shirt
+* Clean edges
+* No unnecessary background
+* Realistic fabric appearance
+
+If no product images are available, create a temporary product visual that can easily be replaced later.
+
+IMPORTANT:
+
+Keep product images in a centralized data structure.
+
+Do not hard-code image paths inside the Hero component.
+
+---
+
+# 11. PRODUCT DATA
+
+Create:
+
+```text
+src/data/products.js
+```
+
+Example:
+
+```js
+export const featuredProducts = [
+  {
+    id: 1,
+    name: "Essential Pink Tee",
+    category: "T-Shirts",
+    price: 3200,
+    originalPrice: 4500,
+    color: "Pink",
+    background: "#F1A7B7",
+    image: "/products/pink-tee.png",
+    sizes: ["XL", "2XL", "3XL", "4XL"]
+  },
+
+  {
+    id: 2,
+    name: "Essential Black Tee",
+    category: "T-Shirts",
+    price: 3000,
+    originalPrice: 4200,
+    color: "Black",
+    background: "#C9C7C3",
+    image: "/products/black-tee.png",
+    sizes: ["XL", "2XL", "3XL", "4XL"]
+  },
+
+  {
+    id: 3,
+    name: "Cream Oversized Tee",
+    category: "T-Shirts",
+    price: 3400,
+    originalPrice: 4700,
+    color: "Cream",
+    background: "#E7DCCB",
+    image: "/products/cream-tee.png",
+    sizes: ["XL", "2XL", "3XL", "4XL"]
+  }
+];
+```
+
+---
+
+# 12. PRODUCT NAVIGATION
+
+Place circular navigation controls near the bottom of the product.
+
+Use:
+
+```text
+←    01 / 04    →
+```
+
+The arrows should be circular buttons.
+
+Hover:
+
+```text
+scale: 1.05
+```
+
+Click:
+
+```text
+scale: 0.95
+```
+
+Use Framer Motion for the interaction.
+
+---
+
+# 13. PRODUCT COLOR INDICATORS
+
+Add small circular product indicators.
+
+Example:
+
+```text
+● ● ● ●
+```
+
+Each circle represents a featured product.
+
+The selected product should have a subtle outline.
+
+Clicking a dot should trigger the **same cinematic T-shirt transition**.
+
+Do not simply change the image.
+
+---
+
+# 14. PRODUCT INFORMATION
+
+On the right side of the hero display:
+
+Show:
+
+```text
+FEATURED ESSENTIAL
+
+Essential Pink Tee
+
+KES 3,200
+KES 4,500
+
+Choose your size
+
+XL   2XL   3XL   4XL
+
+[ Add to Cart → ]
+```
+
+The information should update when the product changes.
+
+Animate the information too.
+
+When the product changes:
+
+* Product name fades out/in.
+* Price fades out/in.
+* Color information changes.
+* Size selector remains available.
+* Add-to-cart button remains functional.
+
+Keep the text animation faster than the main product animation.
+
+---
+
+# 15. HERO TYPOGRAPHY
+
+Use large editorial typography.
+
+Main heading:
+
+```text
+Wear
+Confidence.
+Define Your Style.
+```
+
+Use a modern sans-serif font for the main text.
+
+Use an elegant serif italic for selected words.
+
+Example:
+
+```text
+Wear
+Confidence.
+Define Your Style.
+```
+
+"Confidence." should use a refined serif italic treatment.
+
+---
+
+# 16. BOTTOM TAGLINE
+
+At the bottom center:
+
+```text
+Dress Better.
+Feel Better.
+```
+
+Use:
+
+* Large elegant typography
+* Serif italic for "Feel Better."
+* Minimal spacing
+
+This should remain visually subtle and premium.
+
+---
+
+# 17. SOCIAL ICONS
+
+Bottom-left:
+
+```text
+Follow HAULY
+
+Instagram
+TikTok
+X
+```
+
+Use Lucide icons where possible.
+
+Hover:
+
+```text
+opacity
+scale
+translation
+```
+
+Keep the animation subtle.
+
+---
+
+# 18. HEADER
+
+Create a minimalist header.
+
+Left:
+
+```text
+HAULY.
+```
+
+Center:
+
+```text
+Home
+T-Shirts
+Hoodies
+Sweatshirts
+About
+```
+
+Right:
+
+```text
+Account
+Notifications
+Cart
+```
+
+The active navigation item should have a rounded pill.
+
+Example:
+
+```text
+Home   [T-Shirts]   Hoodies   Sweatshirts
+```
+
+---
+
+# 19. PAGE TRANSITIONS
+
+Use smooth page transitions.
+
+When navigating between pages:
+
+```text
+fade
++
+slight vertical movement
+```
+
+Avoid dramatic page transitions.
+
+The website should feel premium and fast.
+
+---
+
+# 20. MOBILE VERSION
+
+On mobile, restructure the hero vertically.
+
+Order:
+
+```text
+HEADER
+
+WEAR CONFIDENCE.
+DEFINE YOUR STYLE.
+
+DESCRIPTION
+
+T-SHIRT
+
+PRICE
+
+SIZE SELECTOR
+
+ADD TO CART
+
+PRODUCT CONTROLS
+
+DRESS BETTER.
+FEEL BETTER.
+```
+
+The floating T-shirt animation must remain.
+
+Reduce the floating distance on mobile:
+
+```text
+4–6px
+```
+
+instead of 8px.
+
+Do not allow horizontal scrolling.
+
+---
+
+# 21. RESPONSIVE PRODUCT SIZE
+
+Desktop:
+
+The T-shirt should occupy approximately:
+
+```text
+35–45% of the hero visual area
+```
+
+Tablet:
+
+```text
+30–40%
+```
+
+Mobile:
+
+```text
+60–75% of available width
+```
+
+The T-shirt must remain the visual centerpiece.
+
+---
+
+# 22. PERFORMANCE
+
+Animations must remain smooth.
+
+Use:
+
+* GPU-friendly transforms
+* opacity
+* transform
+* scale
+* translate
+* Framer Motion
+
+Avoid continuously animating expensive CSS properties.
+
+Do not animate layout dimensions unnecessarily.
+
+Use optimized product images.
+
+---
+
+# 23. IMPORTANT: DO NOT OVER-ANIMATE
+
+The website must look like a premium fashion campaign.
+
+Avoid:
+
+* excessive bouncing
+* spinning shirts
+* aggressive parallax
+* flashy gradients
+* excessive particle effects
+* cartoon animations
+* unnecessary 3D rotation
+
+The animation should communicate:
+
+**luxury + confidence + movement + simplicity**
+
+---
+
+# 24. E-COMMERCE FUNCTIONALITY
+
+The homepage must be functional.
+
+Implement:
+
+* Product carousel
+* Product selection
+* Size selection
+* Add to Cart
+* Cart counter
+* Product details
+* Category pages
+* Shopping cart
+* Checkout
+* Responsive navigation
+
+Use React Context for cart state.
+
+Persist the cart using localStorage.
+
+---
+
+# 25. COMPONENT STRUCTURE
+
+Use:
+
+```text
+src/
+├── components/
+│   ├── Header.jsx
+│   ├── Hero.jsx
+│   ├── FloatingProduct.jsx
+│   ├── ProductTransition.jsx
+│   ├── ProductControls.jsx
+│   ├── ProductInfo.jsx
+│   ├── SizeSelector.jsx
+│   ├── SocialLinks.jsx
+│   └── Cart.jsx
+│
+├── data/
+│   └── products.js
+│
+├── context/
+│   └── CartContext.jsx
+│
+├── pages/
+│   ├── Home.jsx
+│   ├── Tshirts.jsx
+│   ├── Hoodies.jsx
+│   ├── Sweatshirts.jsx
+│   ├── ProductDetails.jsx
+│   ├── Cart.jsx
+│   ├── Checkout.jsx
+│   └── About.jsx
+│
+└── App.jsx
+```
+
+---
+
+# 26. FINAL VISUAL TARGET
+
+The final homepage should feel like this:
+
+**A premium fashion product suspended in the center of the screen.**
+
+The shirt gently floats.
+
+The background reflects its color.
+
+The user clicks next.
+
+The current shirt subtly moves away and fades.
+
+The next shirt enters smoothly from the opposite direction.
+
+The new background color transitions at the same time.
+
+The product information updates.
+
+The new shirt settles into a subtle floating loop.
+
+Everything feels synchronized.
+
+The result should feel like a **high-end fashion campaign combined with a modern e-commerce interface**, not a normal online shop.
+
+## Critical requirement
+
+Prioritize the **quality of the T-shirt animation and transition** above decorative effects.
+
+The product movement must be smooth, elegant, subtle, and cinematic.
+
+Do not use a simple image swap.
+
+Do not use an ordinary carousel.
+
+Build the product showcase as a dedicated animated component using Framer Motion.
